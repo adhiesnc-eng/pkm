@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Survei Kepuasan Masyarakat (SKM) — UPTD Puskesmas</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="container">
+      <span>Layanan Gawat Darurat (UGD) &amp; Rujukan Ambulans Siaga 24 Jam</span>
+      <a href="tel:081200000000">Hubungi UGD / Ambulans: 0812-0000-0000</a>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand">
+        <img src="img/logo-puskesmas.svg" alt="Logo Puskesmas">
+        <div class="brand-text">
+          <strong>UPTD PUSKESMAS</strong>
+          <span>Dinas Kesehatan Kabupaten</span>
+        </div>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka Menu">&#9776; Menu</button>
+      <nav id="mainNav">
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="profil.html">Profil</a></li>
+          <li><a href="layanan.html">Layanan &amp; Jadwal</a></li>
+          <li><a href="edukasi.html">Edukasi &amp; Info</a></li>
+          <li><a href="skm.html">Survei SKM</a></li>
+          <li><a href="pengaduan.html">Pengaduan</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-header">
+    <div class="container">
+      <h1>Survei Kepuasan Masyarakat (SKM)</h1>
+      <p>Penilaian Anda menjadi dasar evaluasi perbaikan mutu pelayanan Puskesmas kami.</p>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="grid-2">
+      <div class="card">
+        <h3>Isi Kuesioner Singkat</h3>
+        <p style="margin-bottom: 16px;">Identitas responden dijaga kerahasiaannya. Tidak perlu memasukkan NIK atau nomor rekam medis.</p>
+
+        <div id="skmStatus" style="display:none;"></div>
+
+        <form id="skmForm">
+          <div class="form-group">
+            <label for="skmPoli">Unit Layanan yang Dikunjungi *</label>
+            <select id="skmPoli" required>
+              <option value="">-- Pilih Unit Layanan --</option>
+              <option value="Loket Pendaftaran">Loket Pendaftaran</option>
+              <option value="Poli Umum">Poli Umum</option>
+              <option value="Poli KIA / KB">Poli KIA / KB</option>
+              <option value="Poli Gigi">Poli Gigi</option>
+              <option value="UGD / Persalinan">UGD / Persalinan</option>
+              <option value="Laboratorium / Farmasi">Laboratorium / Farmasi</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="skmNilai">Bagaimana kepuasan Anda secara keseluruhan? *</label>
+            <select id="skmNilai" required>
+              <option value="">-- Pilih Tingkat Kepuasan --</option>
+              <option value="Sangat Puas">Sangat Puas</option>
+              <option value="Puas">Puas</option>
+              <option value="Cukup Puas">Cukup Puas</option>
+              <option value="Kurang Puas">Kurang Puas</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="skmSaran">Saran / Komentar (Opsional)</label>
+            <textarea id="skmSaran" rows="4" placeholder="Tuliskan masukan Anda untuk peningkatan pelayanan..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Kirim Penilaian SKM</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Transparansi Indeks Kepuasan Masyarakat</h3>
+        <p style="margin-bottom: 14px;">Rekapitulasi nilai Indeks Kepuasan Masyarakat (IKM) diperbarui secara berkala sebagai bentuk keterbukaan informasi publik.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Periode</th>
+                <th>Nilai IKM</th>
+                <th>Mutu Pelayanan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Semester I - 2026</td>
+                <td><strong>88,50</strong></td>
+                <td>B (Baik)</td>
+              </tr>
+              <tr>
+                <td>Semester II - 2025</td>
+                <td><strong>87,20</strong></td>
+                <td>B (Baik)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top: 14px; font-size: 0.85rem;">*Catatan: Jika Anda sudah memiliki link survei resmi Dinas Kesehatan / Google Form, tombol kirim dapat langsung diarahkan ke sistem tersebut.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">&copy; 2026 UPTD Puskesmas. Seluruh Hak Cipta Dilindungi.</div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
