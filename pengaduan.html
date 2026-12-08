@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kanal Pengaduan &amp; Saran — UPTD Puskesmas</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="container">
+      <span>Layanan Gawat Darurat (UGD) &amp; Rujukan Ambulans Siaga 24 Jam</span>
+      <a href="tel:081200000000">Hubungi UGD / Ambulans: 0812-0000-0000</a>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand">
+        <img src="img/logo-puskesmas.svg" alt="Logo Puskesmas">
+        <div class="brand-text">
+          <strong>UPTD PUSKESMAS</strong>
+          <span>Dinas Kesehatan Kabupaten</span>
+        </div>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka Menu">&#9776; Menu</button>
+      <nav id="mainNav">
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="profil.html">Profil</a></li>
+          <li><a href="layanan.html">Layanan &amp; Jadwal</a></li>
+          <li><a href="edukasi.html">Edukasi &amp; Info</a></li>
+          <li><a href="skm.html">Survei SKM</a></li>
+          <li><a href="pengaduan.html">Pengaduan</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-header">
+    <div class="container">
+      <h1>Kanal Pengaduan &amp; Saran Masyarakat</h1>
+      <p>Sampaikan laporan, keluhan pelayanan, atau saran perbaikan secara langsung kepada tim pengelola pengaduan.</p>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="grid-2">
+      <div class="card">
+        <h3>Formulir Pengaduan / Masukan</h3>
+        <div class="alert alert-warning">
+          Demi keamanan privasi Anda, <strong>jangan menuliskan NIK, nomor rekam medis, atau diagnosa pribadi</strong> pada kolom isian di bawah ini.
+        </div>
+
+        <div id="aduanStatus" style="display:none;"></div>
+
+        <form id="aduanForm">
+          <div class="form-group">
+            <label for="aduanNama">Nama Pelapor (Boleh dikosongkan / Anonim)</label>
+            <input type="text" id="aduanNama" placeholder="Contoh: Warga Desa ...">
+          </div>
+
+          <div class="form-group">
+            <label for="aduanKategori">Kategori Laporan *</label>
+            <select id="aduanKategori" required>
+              <option value="Saran Perbaikan Layanan">Saran Perbaikan Layanan</option>
+              <option value="Keluhan Waktu Tunggu / Antrean">Keluhan Waktu Tunggu / Antrean</option>
+              <option value="Sikap / Komunikasi Petugas">Sikap / Komunikasi Petugas</option>
+              <option value="Fasilitas & Kebersihan">Fasilitas &amp; Kebersihan</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="aduanIsi">Uraian Pengaduan atau Saran *</label>
+            <textarea id="aduanIsi" rows="5" required placeholder="Jelaskan kronologi singkat, unit layanan, dan saran yang diharapkan..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Kirim ke Tim Pengaduan</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Alur Penanganan Pengaduan</h3>
+        <ol style="padding-left: 18px; color: var(--text-muted); font-size: 0.94rem; line-height: 1.8;">
+          <li><strong>Penerimaan Laporan:</strong> Masyarakat menyampaikan laporan melalui formulir online, kotak saran di Puskesmas, atau meja informasi.</li>
+          <li><strong>Verifikasi &amp; Telaah:</strong> Tim Pengelola Pengaduan mencatat dan memverifikasi laporan dalam 1x24 jam hari kerja.</li>
+          <li><strong>Tindak Lanjut:</strong> Koordinasi dengan penanggung jawab unit/poli terkait untuk penyelesaian masalah.</li>
+          <li><strong>Umpan Balik:</strong> Hasil tindak lanjut disampaikan kepada pelapor (jika menyertakan kontak) serta dipublikasikan secara ringkas di papan informasi.</li>
+        </ol>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">&copy; 2026 UPTD Puskesmas. Seluruh Hak Cipta Dilindungi.</div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
