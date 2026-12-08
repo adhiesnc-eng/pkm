@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Survei Kepuasan Masyarakat (SKM) — UPTD Puskesmas Sampanahan</title>
+  <title>Survei SKM — UPTD Puskesmas Sampanahan</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <div class="top-bar">
     <div class="container">
-      <span>Layanan Gawat Darurat (UGD) &amp; Rujukan Ambulans Siaga 24 Jam</span>
-      <a href="tel:081200000000">Hubungi UGD / Ambulans: 0812-0000-0000</a>
+      <span>UGD &amp; Layanan Rujukan Ambulans UPTD Puskesmas Sampanahan Siaga 24 Jam</span>
+      <a href="tel:081200000000">Telepon Darurat: 0812-0000-0000</a>
     </div>
   </div>
 
   <header>
     <div class="container nav-wrapper">
       <a href="index.html" class="brand">
-        <img src="img/logo-puskesmas.svg" alt="Logo Puskesmas">
+        <img src="img/logo-puskesmas.svg" alt="Logo UPTD Puskesmas Sampanahan">
         <div class="brand-text">
           <strong>UPTD PUSKESMAS SAMPANAHAN</strong>
           <span>Dinas Kesehatan Kabupaten Kotabaru</span>
@@ -41,15 +41,15 @@
   <div class="page-header">
     <div class="container">
       <h1>Survei Kepuasan Masyarakat (SKM)</h1>
-      <p>Penilaian Anda menjadi dasar evaluasi perbaikan mutu pelayanan Puskesmas kami.</p>
+      <p>UPTD Puskesmas Sampanahan — Dinas Kesehatan Kabupaten Kotabaru</p>
     </div>
   </div>
 
   <main class="container">
     <div class="grid-2">
       <div class="card">
-        <h3>Isi Kuesioner Singkat</h3>
-        <p style="margin-bottom: 16px;">Identitas responden dijaga kerahasiaannya. Tidak perlu memasukkan NIK atau nomor rekam medis.</p>
+        <h3>Kuesioner Kepuasan Layanan</h3>
+        <p style="margin-bottom: 14px;">Tidak perlu mencantumkan NIK atau nomor rekam medis.</p>
 
         <div id="skmStatus" style="display:none;"></div>
 
@@ -59,18 +59,19 @@
             <select id="skmPoli" required>
               <option value="">-- Pilih Unit Layanan --</option>
               <option value="Loket Pendaftaran">Loket Pendaftaran</option>
-              <option value="Poli Umum">Poli Umum</option>
-              <option value="Poli KIA / KB">Poli KIA / KB</option>
+              <option value="Poli Umum & Lansia">Poli Umum &amp; Lansia</option>
+              <option value="Poli KIA / KB / Imunisasi">Poli KIA / KB / Imunisasi</option>
               <option value="Poli Gigi">Poli Gigi</option>
-              <option value="UGD / Persalinan">UGD / Persalinan</option>
+              <option value="UGD & Persalinan">UGD &amp; Persalinan</option>
               <option value="Laboratorium / Farmasi">Laboratorium / Farmasi</option>
+              <option value="Cek Kesehatan Gratis (CKG)">Cek Kesehatan Gratis (CKG)</option>
             </select>
           </div>
 
           <div class="form-group">
-            <label for="skmNilai">Bagaimana kepuasan Anda secara keseluruhan? *</label>
+            <label for="skmNilai">Tingkat Kepuasan Pelayanan *</label>
             <select id="skmNilai" required>
-              <option value="">-- Pilih Tingkat Kepuasan --</option>
+              <option value="">-- Pilih Penilaian --</option>
               <option value="Sangat Puas">Sangat Puas</option>
               <option value="Puas">Puas</option>
               <option value="Cukup Puas">Cukup Puas</option>
@@ -79,48 +80,47 @@
           </div>
 
           <div class="form-group">
-            <label for="skmSaran">Saran / Komentar (Opsional)</label>
-            <textarea id="skmSaran" rows="4" placeholder="Tuliskan masukan Anda untuk peningkatan pelayanan..."></textarea>
+            <label for="skmSaran">Saran / Masukan (Opsional)</label>
+            <textarea id="skmSaran" rows="4" placeholder="Tuliskan masukan Anda untuk perbaikan pelayanan..."></textarea>
           </div>
 
-          <button type="submit" class="btn btn-primary">Kirim Penilaian SKM</button>
+          <button type="submit" class="btn btn-primary">Kirim Penilaian</button>
         </form>
       </div>
 
       <div class="card">
-        <h3>Transparansi Indeks Kepuasan Masyarakat</h3>
-        <p style="margin-bottom: 14px;">Rekapitulasi nilai Indeks Kepuasan Masyarakat (IKM) diperbarui secara berkala sebagai bentuk keterbukaan informasi publik.</p>
+        <h3>Informasi Evaluasi Mutu</h3>
+        <p style="margin-bottom: 14px;">Hasil Survei Kepuasan Masyarakat digunakan sebagai bahan evaluasi internal dan tindak lanjut perbaikan mutu pelayanan di UPTD Puskesmas Sampanahan.</p>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>Periode</th>
-                <th>Nilai IKM</th>
-                <th>Mutu Pelayanan</th>
+                <th>Capaian IKM</th>
+                <th>Kategori</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>Semester I - 2026</td>
-                <td><strong>88,50</strong></td>
-                <td>B (Baik)</td>
+                <td>Periode I - 2026</td>
+                <td><strong>88,40</strong></td>
+                <td>Baik</td>
               </tr>
               <tr>
-                <td>Semester II - 2025</td>
-                <td><strong>87,20</strong></td>
-                <td>B (Baik)</td>
+                <td>Periode II - 2025</td>
+                <td><strong>87,10</strong></td>
+                <td>Baik</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p style="margin-top: 14px; font-size: 0.85rem;">*Catatan: Jika Anda sudah memiliki link survei resmi Dinas Kesehatan / Google Form, tombol kirim dapat langsung diarahkan ke sistem tersebut.</p>
       </div>
     </div>
   </main>
 
   <footer>
     <div class="container">
-      <div class="footer-bottom">&copy; 2026 UPTD Puskesmas Sampanahan. Seluruh Hak Cipta Dilindungi.</div>
+      <div class="footer-bottom">&copy; 2026 UPTD Puskesmas Sampanahan — Dinas Kesehatan Kabupaten Kotabaru.</div>
     </div>
   </footer>
 
