@@ -1,0 +1,42 @@
+{
+  "terakhir_diperbarui": "Desember 2026",
+  "zona_waktu": "WITA",
+  "jadwal_layanan": [
+    {
+      "unit": "UGD & Persalinan",
+      "hari": "Senin – Minggu",
+      "jam": "24 Jam",
+      "keterangan": "Pelayanan kegawatdaruratan & rujukan ambulans"
+    },
+    {
+      "unit": "Poli Umum & Lansia",
+      "hari": "Senin – Sabtu",
+      "jam": "08.00 – 12.00 WITA",
+      "keterangan": "Pemeriksaan umum & penyakit tidak menular (Jumat menyesuaikan)"
+    },
+    {
+      "unit": "Poli KIA, KB & Imunisasi",
+      "hari": "Senin – Sabtu",
+      "jam": "08.00 – 12.00 WITA",
+      "keterangan": "Kesehatan ibu, anak, KB, dan imunisasi dasar"
+    },
+    {
+      "unit": "Poli Gigi & Mulut",
+      "hari": "Senin – Sabtu",
+      "jam": "08.00 – 12.00 WITA",
+      "keterangan": "Pelayanan kesehatan gigi dan mulut"
+    },
+    {
+      "unit": "Laboratorium & Farmasi",
+      "hari": "Senin – Sabtu",
+      "jam": "Mengikuti Jam Poli",
+      "keterangan": "Pemeriksaan penunjang & pelayanan obat"
+    },
+    {
+      "unit": "Cek Kesehatan Gratis (CKG)",
+      "hari": "Senin – Sabtu",
+      "jam": "08.00 – 12.00 WITA",
+      "keterangan": "Skrining kesehatan sesuai kelompok usia"
+    }
+  ]
+}
