@@ -1,3 +1,5 @@
+import { simpanKeFirebaseDanSheets } from "./storage.js";
+
 document.addEventListener("DOMContentLoaded", () => {
   // 1. Toggle menu mobile
   const toggleBtn = document.getElementById("navToggle");
@@ -23,16 +25,24 @@ document.addEventListener("DOMContentLoaded", () => {
     printBtn.addEventListener("click", () => window.print());
   }
 
-  // 4. Muat jadwal otomatis dari data/jadwal.json
+  // 4. Muat data jadwal & nakes otomatis
   loadJadwalPuskesmas();
+  loadNakesPuskesmas();
 
-  // 5. Handler Form SKM
+  // 5. Handler Form SKM -> Firebase & Google Sheets (otomatis rekap + Fonnte)
   const skmForm = document.getElementById("skmForm");
   if (skmForm) {
-    skmForm.addEventListener("submit", (e) => {
+    skmForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      const submitBtn = skmForm.querySelector('button[type="submit"]');
       const poli = document.getElementById("skmPoli").value;
       const nilai = document.getElementById("skmNilai").value;
+      const saranEl = document.getElementById("skmSaran");
+      const saran = saranEl ? (saranEl.value.trim() || "-") : "-";
+
+      setButtonLoading(submitBtn, true, "Mengirim...");
+
+      const hasil = await simpanKeFirebaseDanSheets("skm", { poli, nilai, saran });
 
       const statusBox = document.getElementById("skmStatus");
       statusBox.className = "alert alert-success";
@@ -40,46 +50,55 @@ document.addEventListener("DOMContentLoaded", () => {
       statusBox.innerHTML = `
         <strong>Terima kasih atas penilaian Anda!</strong><br>
         Unit Layanan: <b>${escapeHtml(poli)}</b> | Penilaian: <b>${escapeHtml(nilai)}</b><br>
-        Masukan Anda membantu UPTD Puskesmas Sampanahan meningkatkan mutu pelayanan.
+        Status penyimpanan: ${formatStatusPenyimpanan(hasil)}.
       `;
+
       skmForm.reset();
+      setButtonLoading(submitBtn, false, "Kirim Penilaian");
     });
   }
 
-  // 6. Handler Form Pengaduan via WhatsApp Resmi
+  // 6. Handler Form Pengaduan -> Firebase & Google Sheets (otomatis rekap + Fonnte)
   const aduanForm = document.getElementById("aduanForm");
   if (aduanForm) {
-    aduanForm.addEventListener("submit", (e) => {
+    aduanForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      const submitBtn = aduanForm.querySelector('button[type="submit"]');
       const nama = document.getElementById("aduanNama").value.trim() || "Anonim";
       const kategori = document.getElementById("aduanKategori").value;
       const isi = document.getElementById("aduanIsi").value.trim();
 
-      // Ganti dengan nomor WhatsApp pengaduan resmi UPTD Puskesmas Sampanahan (format 628xxx)
-      const nomorWaResmi = "6281200000000";
-      const pesan = encodeURIComponent(
-        `Halo Tim Pengaduan UPTD Puskesmas Sampanahan,\n` +
-        `Nama: ${nama}\n` +
-        `Kategori: ${kategori}\n` +
-        `Isi Laporan/Saran:\n${isi}`
-      );
+      setButtonLoading(submitBtn, true, "Mengirim...");
 
-      const waUrl = `https://wa.me/${nomorWaResmi}?text=${pesan}`;
+      const hasil = await simpanKeFirebaseDanSheets("pengaduan", { nama, kategori, isi });
+
       const statusBox = document.getElementById("aduanStatus");
       statusBox.className = "alert alert-success";
       statusBox.style.display = "block";
       statusBox.innerHTML = `
-        <strong>Draf pengaduan siap dikirim.</strong><br>
-        Jika WhatsApp tidak terbuka otomatis, klik tombol di bawah ini:<br><br>
-        <a class="btn btn-primary" href="${waUrl}" target="_blank" rel="noopener">
-          Kirim via WhatsApp Pengaduan
-        </a>
+        <strong>Laporan / saran Anda telah dikirim.</strong><br>
+        Kategori: <b>${escapeHtml(kategori)}</b><br>
+        Status penyimpanan: ${formatStatusPenyimpanan(hasil)}.
       `;
 
-      window.open(waUrl, "_blank", "noopener");
+      aduanForm.reset();
+      setButtonLoading(submitBtn, false, "Kirim Pengaduan / Saran");
     });
   }
 });
+
+function setButtonLoading(btn, isLoading, text) {
+  if (!btn) return;
+  btn.disabled = isLoading;
+  btn.textContent = text;
+}
+
+function formatStatusPenyimpanan(hasil) {
+  const bagian = [];
+  if (hasil.sheetsSent) bagian.push("Google Sheets & Notifikasi");
+  if (hasil.firebaseSaved) bagian.push(`Firebase (ID: ${escapeHtml(hasil.firebaseId)})`);
+  return bagian.length > 0 ? bagian.join(" + ") : "Terkirim";
+}
 
 async function loadJadwalPuskesmas() {
   const heroList = document.getElementById("heroJamList");
@@ -118,7 +137,57 @@ async function loadJadwalPuskesmas() {
       updatedEl.textContent = `Terakhir diperbarui: ${data.terakhir_diperbarui} (${data.zona_waktu || "WITA"})`;
     }
   } catch (_) {
-    // Jika dibuka tanpa web server lokal (file://), biarkan isi bawaan HTML tetap tampil
+    // Jika dibuka tanpa web server lokal (file://), isi bawaan HTML tetap tampil
+  }
+}
+
+async function loadNakesPuskesmas() {
+  const kapusNamaEl = document.getElementById("kapusNama");
+  const kapusJabatanEl = document.getElementById("kapusJabatan");
+  const kapusCatatanEl = document.getElementById("kapusCatatan");
+  const nakesGridEl = document.getElementById("nakesGrid");
+  const nakesUpdatedEl = document.getElementById("nakesUpdatedAt");
+
+  if (!kapusNamaEl && !nakesGridEl) return;
+
+  try {
+    const res = await fetch("data/nakes.json", { cache: "no-store" });
+    if (!res.ok) throw new Error("Gagal memuat nakes.json");
+    const data = await res.json();
+
+    if (data.kepala_puskesmas) {
+      if (kapusNamaEl && data.kepala_puskesmas.nama) {
+        kapusNamaEl.textContent = data.kepala_puskesmas.nama;
+      }
+      if (kapusJabatanEl) {
+        const jbt = data.kepala_puskesmas.jabatan || "Kepala UPTD Puskesmas Sampanahan";
+        const inst = data.kepala_puskesmas.instansi || "Dinas Kesehatan Kabupaten Kotabaru";
+        kapusJabatanEl.textContent = `${jbt} — ${inst}`;
+      }
+      if (kapusCatatanEl && data.kepala_puskesmas.catatan) {
+        kapusCatatanEl.textContent = data.kepala_puskesmas.catatan;
+      }
+    }
+
+    if (nakesGridEl && Array.isArray(data.kelompok_nakes)) {
+      nakesGridEl.innerHTML = data.kelompok_nakes
+        .map(
+          (item) => `
+          <div class="card">
+            <span class="badge badge-soft">${escapeHtml(item.profesi)}</span>
+            <h3>${escapeHtml(item.profesi)}</h3>
+            <p>${escapeHtml(item.peran)}</p>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    if (nakesUpdatedEl && data.terakhir_diperbarui) {
+      nakesUpdatedEl.textContent = `Terakhir diperbarui: ${data.terakhir_diperbarui}. Informasi disusun berdasarkan kelompok profesi/unit pelayanan.`;
+    }
+  } catch (_) {
+    // Jika dibuka tanpa web server lokal (file://), isi bawaan HTML tetap tampil
   }
 }
 
